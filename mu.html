@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Circle</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        #circle {
+            width: 200px;
+            height: 200px;
+            border: 2px solid black;
+            border-radius: 50%;
+            background-color: transparent;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-size: 16px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="circle">这也要学习？</div>
+
+    <script>
+        const circle = document.getElementById('circle');
+        const speed = 3;
+        let dx = speed;
+        let dy = speed;
+
+        function updatePosition() {
+            const rect = circle.getBoundingClientRect();
+
+            if (rect.left <= 0 || rect.right >= window.innerWidth) {
+                dx = -dx;
+            }
+            if (rect.top <= 0 || rect.bottom >= window.innerHeight) {
+                dy = -dy;
+            }
+
+            circle.style.left = rect.left + dx + 'px';
+            circle.style.top = rect.top + dy + 'px';
+        }
+
+        function update() {
+            updatePosition();
+            requestAnimationFrame(update);
+        }
+
+        update();
+    </script>
+</body>
+
+</html>
